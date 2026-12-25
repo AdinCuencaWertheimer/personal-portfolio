@@ -1,126 +1,227 @@
 
-<section class="section" id="work">
-  <div class="section-heading">
-    <h2>Some things I've built</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="Adin Cuenca-Wertheimer — student at the University of Michigan exploring data science, software, and thoughtful technology."/>
+  <title>Adin Cuenca-Wertheimer</title>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div aria-label="Loading portfolio" class="loader" id="loader">
+    <div class="loader-content">
+      <div aria-hidden="true" class="loader-logo">ACW</div>
+      <span class="loader-label">Loading in</span>
+      <span aria-hidden="true" class="loader-track"></span>
+    </div>
   </div>
 
-  <article class="project">
-    <div>
-      <p class="project-meta">Product · Mobile application</p>
-      <h3>ShelfLife</h3>
-      <p class="description">
-        An AI-powered food inventory app designed to help households
-        reduce food waste. Users can track groceries and expiration
-        dates, scan receipts, receive reminders, and discover recipes
-        based on ingredients they already have. Founded and developed
-        as an effort to make everyday food management smarter.
-      </p>
-      <div class="tags">
-        <span class="tag">React Native</span>
-        <span class="tag">Firebase</span>
-        <span class="tag">OpenAI API</span>
-        <span class="tag">AI Integration</span>
-      </div>
-      <div class="links">
-        <a href="https://shelflifeweb.com" rel="noopener" target="_blank">
-          Visit ShelfLife ↗
-        </a>
-      </div>
-    </div>
- <div class="media shelfshots">
-  <img
-    src="shelflifepic.png"
-    alt="ShelfLife app dashboard showing grocery inventory and expiration dates"
-  />
-</div>
-  </article>
+  <aside aria-label="Social links" class="social-rail">
+    <a aria-label="GitHub" href="https://github.com/AdinCuencaWertheimer" rel="noopener" target="_blank" title="GitHub">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.99 2.35 3.83 1.68.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.24-5.1 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path></svg>
+    </a>
+    <a aria-label="LinkedIn" href="https://www.linkedin.com/in/adin-cuenca-wertheimer-889ab03b3" rel="noopener" target="_blank" title="LinkedIn">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.74H4.98V9.25h2.95v9.49ZM6.46 7.95a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.28 10.79h-2.94v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.56V9.25h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.98 0 3.54 1.96 3.54 4.51v5.2Z"></path></svg>
+    </a>
+    <a aria-label="Email" href="mailto:adincw3@gmail.com" title="Email">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 3.2-7 5.25a1 1 0 0 1-1.2 0l-7-5.25a1 1 0 1 1 1.2-1.6l6.4 4.8 6.4-4.8a1 1 0 0 1 1.2 1.6Z"></path></svg>
+    </a>
+  </aside>
 
-  <article class="project">
-    <div>
-      <p class="project-meta">Language · Cultural preservation</p>
-      <h3>Learn Ladino</h3>
-      <p class="description">
-        An iOS language-learning app created to help preserve Ladino,
-        an endangered language with deep cultural significance.
-        Features interactive lessons, vocabulary exercises,
-        sentence-building activities, quizzes, and conversations.
-        Inspired by my grandfather and a desire to help keep
-        Ladino alive for future generations.
-      </p>
-      <div class="tags">
-        <span class="tag">iOS</span>
-        <span class="tag">Language Learning</span>
-        <span class="tag">Cultural Preservation</span>
-      </div>
-      <div class="links">
-        <a href="https://apps.apple.com/us/app/learn-ladino/id6805257679"
-           rel="noopener" target="_blank">
-          App Store listing ↗
-        </a>
-      </div>
+  <header>
+    <div class="page nav">
+      <a aria-label="Adin Cuenca-Wertheimer home" class="brand" href="#top">
+        <span class="logo-shape">ACW</span>
+        <span class="brand-name">ADIN CUENCA-WERTHEIMER</span>
+      </a>
+      <nav aria-label="Main navigation" class="navlinks">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </article>
+  </header>
 
-  <article class="project">
-    <div>
-      <p class="project-meta">Data · Exploratory analysis</p>
-      <h3>Spotify Tracks EDA</h3>
-      <p class="description">
-        An exploratory data analysis of 6,097 Spotify tracks examining
-        how audio characteristics relate to track popularity.
-        Used statistical analysis and data visualization to explore
-        popularity distributions, compare musical features, and
-        identify correlations across the dataset.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Pandas</span>
-        <span class="tag">Matplotlib</span>
-        <span class="tag">Seaborn</span>
-        <span class="tag">Data Visualization</span>
+  <main class="page">
+    <section class="hero" id="top">
+      <p class="eyebrow">My name is</p>
+      <h1>Adin Cuenca-Wertheimer.</h1>
+      <p class="intro">I'm a high school senior interested in data science and AI. I continuously experiment with new tools and tinker with coding projects. Outside of tech, I enjoy photography and philosophy.</p>
+      <div class="hero-actions">
+        <a class="textlink" href="#work">Some things I’ve built ↘</a>
+        <a class="textlink" href="#contact">Get in touch ↘</a>
       </div>
-      <div class="links">
-        <a href="https://github.com/AdinCuencaWertheimer/spotify-eda"
-           rel="noopener" target="_blank">
-          View project on GitHub ↗
-        </a>
-      </div>
-    </div>
-    <div class="media">
-      <div class="codepreview">
-        <div class="muted"># explore track popularity</div>
-        <div><span class="green">tracks</span>.describe()</div>
-        <div class="muted"># examine feature relationships</div>
-        <div><span class="green">correlations</span> = tracks.corr()</div>
-        <div class="muted"># visualize patterns</div>
-        <div><span class="green">sns</span>.heatmap(correlations)</div>
-      </div>
-    </div>
-  </article>
+    </section>
 
-  <article class="project next-project">
-    <div>
-      <p class="project-meta">Currently exploring · 2026</p>
-      <h3>What's next?</h3>
-      <p class="description">
-        Always exploring new ideas and building new things.
-        Another project is in the works. Check back soon to see
-        what's next.
-      </p>
-      <div class="tags">
-        <span class="tag">In progress</span>
-        <span class="tag">Coming soon</span>
+    <section class="section" id="about">
+      <div class="section-heading">
+        <h2>About Me</h2>
       </div>
-    </div>
-    <div class="media next-project-media">
-      <div class="next-project-content">
-        <span class="next-project-icon">✳</span>
-        <span class="next-project-label">PROJECT 004</span>
-        <span class="next-project-title">
-          Something new<br>is taking shape.
-        </span>
-        <span class="next-project-footer">MORE COMING SOON ↗</span>
+      <div class="about-layout">
+        <div class="about-copy">
+          <p>I'm drawn to the space where technology, data, and curiosity meet. I'm particularly interested in numbers: what they reveal, what they leave out, and how seemingly unrelated pieces of information connect.</p>
+          <p>Outside of technology, photography has become another way of understanding the world. It has taught me to look beyond the obvious, pay attention to perspective, and find meaning in details that might otherwise go unnoticed. Philosophy offers a similar perspective. I've always been interested in pragmatism and its emphasis on testing ideas through experience rather than accepting them at face value. I like the possibility that understanding something often requires looking at it from an entirely different angle.</p>
+          <blockquote class="about-quote">
+            <p>“The unexamined life is not worth living.”</p>
+            <cite>— Socrates, as recorded by Plato</cite>
+          </blockquote>
+        </div>
+        <figure class="photo-card photo-inline about-photo" tabindex="0">
+          <img alt="Miniature climbers scaling a large metal cheese grater" loading="lazy" src="assets/Grate-Heights.webp"/>
+          <figcaption class="photo-overlay">
+            <span class="photo-title">Grate Heights</span>
+            <span class="photo-award">Broward Art Guild · Honorable Mention</span>
+          </figcaption>
+        </figure>
       </div>
-    </div>
-  </article>
-</section>
+    </section>
+
+    <section class="section" id="work">
+      <div class="section-heading">
+        <h2>Some things I've built</h2>
+      </div>
+
+      <article class="project">
+        <div>
+          <p class="project-meta">Product · Mobile application</p>
+          <h3>ShelfLife</h3>
+          <p class="description">
+            An AI-powered food inventory app designed to help households
+            reduce food waste. Users can track groceries and expiration
+            dates, scan receipts, receive reminders, and discover recipes
+            based on ingredients they already have. Founded and developed
+            as an effort to make everyday food management smarter.
+          </p>
+          <div class="tags">
+            <span class="tag">React Native</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">OpenAI API</span>
+            <span class="tag">AI Integration</span>
+          </div>
+          <div class="links">
+            <a href="https://shelflifeweb.com" rel="noopener" target="_blank">Visit ShelfLife ↗</a>
+          </div>
+        </div>
+        <div class="media shelfshots">
+          <img src="shelflifepic.png" alt="ShelfLife app dashboard showing grocery inventory and expiration dates"/>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <p class="project-meta">Language · Cultural preservation</p>
+          <h3>Learn Ladino</h3>
+          <p class="description">
+            An iOS language-learning app created to help preserve Ladino,
+            an endangered language with deep cultural significance.
+            Features interactive lessons, vocabulary exercises,
+            sentence-building activities, quizzes, and conversations.
+            Inspired by my grandfather and a desire to help keep
+            Ladino alive for future generations.
+          </p>
+          <div class="tags">
+            <span class="tag">iOS</span>
+            <span class="tag">Language Learning</span>
+            <span class="tag">Cultural Preservation</span>
+          </div>
+          <div class="links">
+            <a href="https://apps.apple.com/us/app/learn-ladino/id6805257679" rel="noopener" target="_blank">App Store listing ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <p class="project-meta">Data · Exploratory analysis</p>
+          <h3>Spotify Tracks EDA</h3>
+          <p class="description">
+            An exploratory data analysis of 6,097 Spotify tracks examining
+            how audio characteristics relate to track popularity.
+            Used statistical analysis and data visualization to explore
+            popularity distributions, compare musical features, and
+            identify correlations across the dataset.
+          </p>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Matplotlib</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">Data Visualization</span>
+          </div>
+          <div class="links">
+            <a href="https://github.com/AdinCuencaWertheimer/spotify-eda" rel="noopener" target="_blank">View project on GitHub ↗</a>
+          </div>
+        </div>
+        <div class="media">
+          <div class="codepreview">
+            <div class="muted"># explore track popularity</div>
+            <div><span class="green">tracks</span>.describe()</div>
+            <div class="muted"># examine feature relationships</div>
+            <div><span class="green">correlations</span> = tracks.corr()</div>
+            <div class="muted"># visualize patterns</div>
+            <div><span class="green">sns</span>.heatmap(correlations)</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project next-project">
+        <div>
+          <p class="project-meta">Currently exploring · 2026</p>
+          <h3>What's next?</h3>
+          <p class="description">
+            Always exploring new ideas and building new things.
+            Another project is in the works. Check back soon to see
+            what's next.
+          </p>
+          <div class="tags">
+            <span class="tag">In progress</span>
+            <span class="tag">Coming soon</span>
+          </div>
+        </div>
+        <div class="media next-project-media">
+          <div class="next-project-content">
+            <span class="next-project-icon">✳</span>
+            <span class="next-project-label">PROJECT 004</span>
+            <span class="next-project-title">
+              Something new<br>is taking shape.
+            </span>
+            <span class="next-project-footer">MORE COMING SOON ↗</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section contact" id="contact">
+      <h2>Get in touch.</h2>
+      <p>I’m always happy to connect, trade ideas, or talk about a project. Feel free to reach out.</p>
+      <figure class="photo-card photo-inline contact-photo" tabindex="0">
+        <img alt="A blue globe-like sculpture melting against a black background" loading="lazy" src="assets/Global-Meltdown.webp"/>
+        <figcaption class="photo-overlay">
+          <span class="photo-title">Global Meltdown</span>
+          <span class="photo-award">Scholastic · Silver Key</span>
+        </figcaption>
+      </figure>
+      <div class="contactlinks">
+        <a class="textlink" href="mailto:adincw3@gmail.com">adincw3@gmail.com ↗</a>
+        <a class="textlink" href="https://www.linkedin.com/in/adin-cuenca-wertheimer-889ab03b3" rel="noopener" target="_blank">LinkedIn ↗</a>
+        <a class="textlink" href="https://github.com/AdinCuencaWertheimer" rel="noopener" target="_blank">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <span>© 2026 Adin Cuenca-Wertheimer</span>
+    <span class="photo-credit">Photography throughout by me.</span>
+    <span class="built-with">Designed &amp; coded in Visual Studio Code · HTML · CSS · JavaScript</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
