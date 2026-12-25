@@ -27,7 +27,6 @@
     img { display: block; max-width: 100%; }
     .page { width: min(100% - 104px, 1000px); margin: 0 auto; }
 
-    /* The small fixed rail keeps the main social links within reach. */
     .social-rail {
       position: fixed;
       inset: 0 auto 0 0;
@@ -300,7 +299,6 @@
       .photo-credit { order: 4; width: 100%; }
     }
 
-    /* Keep the artwork integrated with the page layout. */
     .hero-photo { position: absolute; right: 0; top: 34px; width: min(23%, 220px); aspect-ratio: 3 / 4; margin: 0; }
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
     .contact-photo { width: min(280px, 42%); aspect-ratio: 4 / 5; margin: 26px 0 28px; }
