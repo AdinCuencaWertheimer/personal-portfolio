@@ -8,5 +8,5 @@ Built and deployed a personal portfolio using HTML, CSS, and JavaScript. Learned
 - CSS
 - JavaScript
 
-### Photography
+## Photography
 All photographs featured on the site are my own.
