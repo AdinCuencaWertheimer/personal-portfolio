@@ -1,10 +1,8 @@
-// Hide the intro once the page has had a moment to load.
     window.addEventListener('load', () => {
       const loader = document.getElementById('loader');
       window.setTimeout(() => loader.classList.add('is-hidden'), 850);
     });
 
-    // Reveal sections as they enter the viewport.
     const revealItems = document.querySelectorAll('.hero, .section-heading, .about-copy, .project, .contact, footer');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
