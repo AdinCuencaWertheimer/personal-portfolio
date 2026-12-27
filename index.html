@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +10,143 @@
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="styles.css">
+
+  <style>
+    #work .work-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    #work .work-heading h2 {
+      margin: 0;
+    }
+
+    #work-toggle {
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: .94rem;
+      border: 1px solid currentColor;
+      border-radius: 2rem;
+      padding: .65rem 1.1rem;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    #work-toggle:hover {
+      background: rgba(130, 160, 140, .14);
+    }
+
+    #work.show-all > .project,
+    #work-list[hidden] {
+      display: none !important;
+    }
+
+    #work-list {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      table-layout: fixed;
+      color: inherit;
+    }
+
+    #work-list thead th {
+      font-size: .9rem;
+      opacity: .75;
+    }
+
+    #work-list th,
+    #work-list td {
+      padding: 1.25rem .8rem 1.25rem 0;
+      vertical-align: middle;
+      border-bottom: 1px solid rgba(135, 165, 145, .28);
+      overflow-wrap: anywhere;
+    }
+
+    #work-list th:first-child {
+      width: 14%;
+    }
+
+    #work-list th:nth-child(2) {
+      width: 25%;
+    }
+
+    #work-list th:last-child {
+      width: 23%;
+    }
+
+    #work-list img {
+      display: block;
+      width: 100%;
+      max-width: 145px;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      border-radius: 7px;
+      background: rgba(135, 165, 145, .09);
+    }
+
+    #work-list .tags,
+    #work-list .links {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+      gap: .45rem;
+    }
+
+    #work-list .tag {
+      font-size: .78rem;
+      padding: .32rem .6rem;
+      white-space: normal;
+    }
+
+    #work-list .links {
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: .92rem;
+    }
+
+    #work-list .links a {
+      white-space: normal;
+      max-width: 100%;
+    }
+
+    @media (max-width: 850px) {
+      #work-list,
+      #work-list tbody {
+        display: block;
+      }
+
+      #work-list thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      #work-list tbody tr {
+        display: grid;
+        grid-template-columns: 26% 1fr;
+        gap: .85rem;
+        align-items: center;
+        padding: 1.3rem 0;
+        border-bottom: 1px solid rgba(135, 165, 145, .28);
+      }
+
+      #work-list tbody tr > * {
+        width: auto;
+        padding: 0;
+        border: 0;
+      }
+
+      #work-list td:nth-child(n+3) {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -22,23 +158,52 @@
   </div>
 
   <aside aria-label="Social links" class="social-rail">
-    <a aria-label="GitHub" href="https://github.com/AdinCuencaWertheimer" rel="noopener" target="_blank" title="GitHub">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.99 2.35 3.83 1.68.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.24-5.1 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path></svg>
+    <a
+      aria-label="GitHub"
+      href="https://github.com/AdinCuencaWertheimer"
+      rel="noopener"
+      target="_blank"
+      title="GitHub"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.99 2.35 3.83 1.68.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.1-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.24-5.1 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path>
+      </svg>
     </a>
-    <a aria-label="LinkedIn" href="https://www.linkedin.com/in/adin-cuenca-wertheimer-889ab03b3" rel="noopener" target="_blank" title="LinkedIn">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.74H4.98V9.25h2.95v9.49ZM6.46 7.95a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.28 10.79h-2.94v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.56V9.25h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.98 0 3.54 1.96 3.54 4.51v5.2Z"></path></svg>
+
+    <a
+      aria-label="LinkedIn"
+      href="https://www.linkedin.com/in/adin-cuenca-wertheimer-889ab03b3"
+      rel="noopener"
+      target="_blank"
+      title="LinkedIn"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.74H4.98V9.25h2.95v9.49ZM6.46 7.95a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.28 10.79h-2.94v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.56V9.25h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.98 0 3.54 1.96 3.54 4.51v5.2Z"></path>
+      </svg>
     </a>
-    <a aria-label="Email" href="mailto:adincw3@gmail.com" title="Email">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 3.2-7 5.25a1 1 0 0 1-1.2 0l-7-5.25a1 1 0 1 1 1.2-1.6l6.4 4.8 6.4-4.8a1 1 0 0 1 1.2 1.6Z"></path></svg>
+
+    <a
+      aria-label="Email"
+      href="mailto:adincw3@gmail.com"
+      title="Email"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 3.2-7 5.25a1 1 0 0 1-1.2 0l-7-5.25a1 1 0 1 1 1.2-1.6l6.4 4.8 6.4-4.8a1 1 0 0 1 1.2 1.6Z"></path>
+      </svg>
     </a>
   </aside>
 
   <header>
     <div class="page nav">
-      <a aria-label="Adin Cuenca-Wertheimer home" class="brand" href="#top">
+      <a
+        aria-label="Adin Cuenca-Wertheimer home"
+        class="brand"
+        href="#top"
+      >
         <span class="logo-shape">ACW</span>
         <span class="brand-name">ADIN CUENCA-WERTHEIMER</span>
       </a>
+
       <nav aria-label="Main navigation" class="navlinks">
         <a href="#about">About</a>
         <a href="#work">Work</a>
@@ -50,8 +215,16 @@
   <main class="page">
     <section class="hero" id="top">
       <p class="eyebrow">My name is</p>
+
       <h1>Adin Cuenca-Wertheimer</h1>
-      <p class="intro">I'm a high school senior interested in data science and AI. I continuously experiment with new tools and tinker with coding projects. Outside of tech, I enjoy playing chess and taking pictures.</p>
+
+      <p class="intro">
+        I'm a high school senior interested in data science and AI.
+        I continuously experiment with new tools and tinker with
+        coding projects. Outside of tech, I enjoy playing chess
+        and taking pictures.
+      </p>
+
       <div class="hero-actions">
         <a class="textlink" href="#work">Some things I’ve built ↘</a>
         <a class="textlink" href="#contact">Get in touch ↘</a>
@@ -62,389 +235,670 @@
       <div class="section-heading">
         <h2>About Me</h2>
       </div>
+
       <div class="about-layout">
         <div class="about-copy">
-          <p>I'm drawn to the space where technology, data, and curiosity meet. I'm particularly interested in numbers: what they reveal, what they leave out, and how seemingly unrelated pieces of information connect.</p>
-          <p>Outside of technology, photography has become another way of understanding the world. It has taught me to look beyond the obvious, pay attention to perspective, and find meaning in details that might otherwise go unnoticed. Philosophy offers a similar perspective. I've always been interested in pragmatism and its emphasis on testing ideas through experience rather than accepting them at face value. I like the possibility that understanding something often requires looking at it from an entirely different angle. This perspective has helped me in my volunteering through SweetSnaps, my 501(c)(3) nonprofit organization.</p>
+          <p>
+            I'm drawn to the space where technology, data, and
+            curiosity meet. I'm particularly interested in numbers:
+            what they reveal, what they leave out, and how seemingly
+            unrelated pieces of information connect.
+          </p>
+
+          <p>
+            Outside of technology, photography has become another
+            way of understanding the world. It has taught me to look
+            beyond the obvious, pay attention to perspective, and
+            find meaning in details that might otherwise go unnoticed.
+            Philosophy offers a similar perspective. I've always been
+            interested in pragmatism and its emphasis on testing ideas
+            through experience rather than accepting them at face
+            value. I like the possibility that understanding something
+            often requires looking at it from an entirely different
+            angle. This perspective has helped me in my volunteering
+            through SweetSnaps, my 501(c)(3) nonprofit organization.
+          </p>
+
           <blockquote class="about-quote">
             <p>“The unexamined life is not worth living.”</p>
             <cite>— Socrates, as recorded by Plato</cite>
           </blockquote>
         </div>
+
         <figure class="photo-card photo-inline about-photo" tabindex="0">
-          <img alt="Miniature climbers scaling a large metal cheese grater" loading="lazy" src="assets/Grate-Heights.webp"/>
+          <img
+            alt="Miniature climbers scaling a large metal cheese grater"
+            loading="lazy"
+            src="assets/Grate-Heights.webp"
+          />
+
           <figcaption class="photo-overlay">
             <span class="photo-title">Grate Heights</span>
-            <span class="photo-award">Broward Art Guild · Honorable Mention</span>
+            <span class="photo-award">
+              Broward Art Guild · Honorable Mention
+            </span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-
-
-
-
-
-
-
-
-    
     <section class="section" id="work">
-      <div class="section-heading">
+      <div class="section-heading work-heading">
         <h2>Some things I've built</h2>
+
+        <button
+          type="button"
+          id="work-toggle"
+          aria-expanded="false"
+          aria-controls="work-list"
+        >
+          View all projects →
+        </button>
       </div>
 
       <article class="project">
         <div>
           <h3>ShelfLife</h3>
+
           <p class="description">
-            An AI-powered platform built with React Native, Firebase, and the OpenAI API, integrating AI-assisted receipt scanning and automated food management to help households reduce food waste. A provisional patent application has been filed with the USPTO covering aspects of the platform's automated item identification and assignment technology.
+            An AI-powered platform built with React Native,
+            Firebase, and the OpenAI API, integrating AI-assisted
+            receipt scanning and automated food management to help
+            households reduce food waste. A provisional patent
+            application has been filed with the USPTO covering
+            aspects of the platform's automated item identification
+            and assignment technology.
           </p>
+
           <div class="tags">
             <span class="tag">React Native</span>
             <span class="tag">Firebase</span>
             <span class="tag">OpenAI API</span>
             <span class="tag">AI Integration</span>
           </div>
+
           <div class="links">
-            <a href="https://shelflifeweb.com" rel="noopener" target="_blank">Visit ShelfLife ↗</a>
-            <a href="https://github.com/AdinCuencaWertheimer/ShelfLife"
-     target="_blank" rel="noopener noreferrer">
-    View GitHub ↗
-  </a>
+            <a
+              href="https://shelflifeweb.com"
+              rel="noopener"
+              target="_blank"
+            >
+              Visit ShelfLife ↗
+            </a>
+
+            <a
+              href="https://github.com/AdinCuencaWertheimer/ShelfLife"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View GitHub ↗
+            </a>
           </div>
         </div>
+
         <div class="media shelfshots">
-          <img src="shelflifepic.png" alt="ShelfLife app dashboard showing grocery inventory and expiration dates"/>
+          <img
+            src="shelflifepic.png"
+            alt="ShelfLife app dashboard showing grocery inventory and expiration dates"
+          />
         </div>
       </article>
-
-     <article class="project">
-  <div>
-    <h3>Learn Ladino</h3>
-
-    <p class="description">
-      An iOS language-learning app built to support the preservation
-of Ladino, an endangered language with deep cultural significance.
-Inspired by my grandfather and a desire to help keep Ladino alive
-for future generations. The project was recognized with a
-Silver Knight Award nomination in World Languages.
-    </p>
-
-    <div class="tags">
-      <span class="tag">iOS</span>
-      <span class="tag">Language Learning</span>
-      <span class="tag">Cultural Preservation</span>
-    </div>
-
-    <div class="links">
-      <a href="https://apps.apple.com/us/app/learn-ladino/id6805257679"
-         target="_blank" rel="noopener noreferrer">
-        App Store listing ↗
-      </a>
-
-      <a href="https://github.com/AdinCuencaWertheimer/learn-ladino"
-         target="_blank" rel="noopener noreferrer">
-        View GitHub ↗
-      </a>
-    </div>
-  </div>
-
-  <div class="media ladino-project-media">
-    <img src="learnladinopic.png"
-         alt="Learn Ladino iOS app displayed on a smartphone"
-         loading="lazy" />
-  </div>
-</article>
 
       <article class="project">
         <div>
-          <h3>Spotify Tracks Exploratory Data Analysis</h3>
+          <h3>Miami Mobility</h3>
+
           <p class="description">
-            An exploratory data analysis of 6,097 Spotify tracks examining
-            how audio characteristics relate to track popularity.
-            Used statistical analysis and data visualization to explore
-            popularity distributions, compare musical features, and
-            identify correlations across the dataset.
+            An interactive transportation analytics platform exploring
+            traffic congestion across Miami-Dade County. Analyzed 8,768
+            historical traffic records, mapped 1,848 roadway segments,
+            and evaluated machine learning models to forecast traffic
+            volumes and identify more efficient departure times.
           </p>
+
           <div class="tags">
             <span class="tag">Python</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">Matplotlib</span>
-            <span class="tag">Seaborn</span>
-            <span class="tag">Data Visualization</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">XGBoost</span>
+            <span class="tag">Time Series</span>
+            <span class="tag">Geospatial Analysis</span>
           </div>
+
           <div class="links">
-            <a href="https://github.com/AdinCuencaWertheimer/spotify-eda" rel="noopener" target="_blank">View project on GitHub ↗</a>
+            <a
+              href="https://github.com/AdinCuencaWertheimer/miami-mobility"
+              rel="noopener"
+              target="_blank"
+            >
+              View project on GitHub ↗
+            </a>
           </div>
         </div>
-       <div class="media spotify-media">
-  <img
-    src="spotify-heatmap.png"
-    alt="Spotify audio feature correlation heatmap"
-  />
-</div>
+
+        <div class="media spotify-media">
+          <img
+            src="miami-mobility.png"
+            alt="Miami Mobility interactive traffic dashboard"
+            style="width: 100%; height: 100%; object-fit: cover; object-position: top;"
+          />
+        </div>
       </article>
 
-<article class="project">
-  <div>
-    <h3>Sunny Isles Beach Housing Market Analysis</h3>
-    <p class="description">
-      An exploratory data analysis of housing affordability across
-      four coastal Miami-Dade municipalities, comparing 2015–2019
-      and 2020–2024 U.S. Census Bureau estimates. Examined property
-      values, rental costs, household income, and housing affordability
-      using inflation adjustments, statistical analysis, and data
-      visualization.
-    </p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Pandas</span>
-      <span class="tag">NumPy</span>
-      <span class="tag">Matplotlib</span>
-      <span class="tag">Seaborn</span>
-      <span class="tag">Statistical Analysis</span>
-    </div>
-    <div class="links">
-      <a href="https://github.com/AdinCuencaWertheimer/sunny-isles-housing-analysis" rel="noopener" target="_blank">View project on GitHub ↗</a>
-    </div>
-  </div>
-  <div class="media spotify-media">
-    <img
-      src="housing-growth.png"
-      alt="Inflation-adjusted housing cost growth compared with household income growth across four Miami-Dade municipalities"
-    />
-  </div>
-</article>
-
-
-
-
-<article class="project">
-  <div>
-    <h3>Miami Mobility</h3>
-    <p class="description">
-      An interactive transportation analytics platform exploring
-      traffic congestion across Miami-Dade County. Analyzed 8,768
-      historical traffic records, mapped 1,848 roadway segments,
-      and evaluated machine learning models to forecast traffic
-      volumes and identify more efficient departure times.
-    </p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Scikit-learn</span>
-      <span class="tag">XGBoost</span>
-      <span class="tag">Time Series</span>
-      <span class="tag">Geospatial Analysis</span>
-    </div>
-    <div class="links">
-      <a href="https://github.com/AdinCuencaWertheimer/miami-mobility"
-         rel="noopener" target="_blank">
-        View project on GitHub ↗
-      </a>
-    </div>
-  </div>
-  <div class="media spotify-media">
-  <img
-    src="miami-mobility.png"
-    alt="Miami Mobility interactive traffic dashboard"
-    style="width: 100%; height: 100%; object-fit: cover; object-position: top;"
-  />
-</div>
-</article>
-
-<article class="project">
-  <div>
-    <h3>Limit Order Book Simulator</h3>
-    <p class="description">
-      An event-driven Python simulator that reconstructs over one
-      million historical market data records to investigate how
-      queue position affects order execution probability. Conducted
-      43,080 simulations across three cancellation models and
-      quantified statistical uncertainty using bootstrap resampling.
-    </p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Market Microstructure</span>
-      <span class="tag">Event-Driven Simulation</span>
-      <span class="tag">Statistical Analysis</span>
-      <span class="tag">Data Structures</span>
-    </div>
-    <div class="links">
-      <a href="https://github.com/AdinCuencaWertheimer/order-book-simulator"
-         rel="noopener" target="_blank">
-        View project on GitHub ↗
-      </a>
-    </div>
-  </div>
-  <div class="media spotify-media">
-    <img
-      src="order-book.svg"
-      alt="Simulated order fill probabilities across five queue positions and three cancellation models"
-    />
-  </div>
-</article>
-
-<!-- CacheCraft -->
-<article class="project">
-  <div>
-    <h3>CacheCraft</h3>
-    <p class="description">
-      Developed an in-memory key-value database in C++ featuring
-      automatic key expiration, LRU cache eviction, disk persistence,
-      and concurrent client connections. Built a real-time monitoring
-      dashboard and benchmarked performance exceeding 25,000 operations
-      per second in local testing.
-    </p>
-    <div class="tags">
-      <span class="tag">C++</span>
-      <span class="tag">Python</span>
-      <span class="tag">React</span>
-      <span class="tag">TypeScript</span>
-      <span class="tag">Multithreading</span>
-      <span class="tag">Data Structures</span>
-    </div>
-    <div class="links">
-      <a href="https://github.com/AdinCuencaWertheimer/cachecraft"
-         rel="noopener" target="_blank">
-        View project on GitHub ↗
-      </a>
-    </div>
-  </div>
-  <div class="media spotify-media">
-    <img
-      src="cachecraft.png"
-      alt="CacheCraft real-time database monitoring dashboard"
-    />
-  </div>
-</article>
-
-<!-- Tail Lab -->
-<article class="project">
-  <div>
-    <h3>Tail Lab — Risk Management Dashboard</h3>
-    <p class="description">
-      Developed an interactive financial risk dashboard comparing
-      historical simulation, parametric, and Monte Carlo Value at Risk
-      models. Evaluated model accuracy using 1,508 trading days of
-      historical portfolio returns through statistical backtesting
-      and quantitative analysis.
-    </p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">NumPy</span>
-      <span class="tag">JavaScript</span>
-      <span class="tag">Monte Carlo</span>
-      <span class="tag">Quantitative Finance</span>
-      <span class="tag">Backtesting</span>
-    </div>
-    <div class="links">
-      <a href="https://github.com/AdinCuencaWertheimer/risk-management-dashboard"
-         rel="noopener" target="_blank">
-        View project on GitHub ↗
-      </a>
-    </div>
-  </div>
-  <div class="media spotify-media">
-    <img
-      src="risk-management-dashboard.png"
-      alt="Tail Lab financial risk management and VaR dashboard"
-    />
-  </div>
-</article>
-
-<!-- Five-Card Probability Analysis -->
-<article class="project">
-  <div>
-    <h3>Five-Card Probability Analysis</h3>
-    <p class="description">
-      Conducted a computational study of probability distributions
-      and rare events using 13.8 million Monte Carlo simulations.
-      Compared experimental results against all 2,598,960 possible
-      five-card combinations using combinatorics, hypothesis testing,
-      Shannon entropy, and statistical convergence analysis.
-    </p>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">NumPy</span>
-      <span class="tag">SciPy</span>
-      <span class="tag">Monte Carlo</span>
-      <span class="tag">Probability</span>
-      <span class="tag">Statistics</span>
-    </div>
-  <div class="links">
-  <a href="https://github.com/AdinCuencaWertheimer/five-card-research"
-     rel="noopener" target="_blank">
-    View project on GitHub ↗
-  </a>
-  <a href="https://github.com/AdinCuencaWertheimer/five-card-research/blob/main/The-Missing-Category.pdf"
-     rel="noopener" target="_blank">
-    Read research paper ↗
-  </a>
-</div>
-  </div>
-  <div class="media spotify-media">
-    <img
-      src="five-card-research.png"
-      alt="Monte Carlo probability distribution and statistical convergence graphs"
-    />
-  </div>
-</article>
-
-
-
-
-
-
-
-
-      
-      <article class="project next-project">
+      <article class="project">
         <div>
-          <h3>What's next?</h3>
+          <h3>Limit Order Book Simulator</h3>
+
           <p class="description">
-            Another project is in the works.
+            An event-driven Python simulator that reconstructs over one
+            million historical market data records to investigate how
+            queue position affects order execution probability. Conducted
+            43,080 simulations across three cancellation models and
+            quantified statistical uncertainty using bootstrap resampling.
           </p>
+
           <div class="tags">
-            <span class="tag">In progress</span>
-            <span class="tag">Coming soon</span>
+            <span class="tag">Python</span>
+            <span class="tag">Market Microstructure</span>
+            <span class="tag">Event-Driven Simulation</span>
+            <span class="tag">Statistical Analysis</span>
+            <span class="tag">Data Structures</span>
+          </div>
+
+          <div class="links">
+            <a
+              href="https://github.com/AdinCuencaWertheimer/order-book-simulator"
+              rel="noopener"
+              target="_blank"
+            >
+              View project on GitHub ↗
+            </a>
           </div>
         </div>
-        <div class="media next-project-media">
-          <div class="next-project-content">
-            <span class="next-project-title">
-              Something new<br>is taking shape.
-            </span>
-          </div>
+
+        <div class="media spotify-media">
+          <img
+            src="order-book.svg"
+            alt="Simulated order fill probabilities across five queue positions and three cancellation models"
+          />
         </div>
       </article>
+
+      <article class="project">
+        <div>
+          <h3>Tail Lab — Risk Management Dashboard</h3>
+
+          <p class="description">
+            Developed an interactive financial risk dashboard comparing
+            historical simulation, parametric, and Monte Carlo Value at Risk
+            models. Evaluated model accuracy using 1,508 trading days of
+            historical portfolio returns through statistical backtesting
+            and quantitative analysis.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Monte Carlo</span>
+            <span class="tag">Quantitative Finance</span>
+            <span class="tag">Backtesting</span>
+          </div>
+
+          <div class="links">
+            <a
+              href="https://github.com/AdinCuencaWertheimer/risk-management-dashboard"
+              rel="noopener"
+              target="_blank"
+            >
+              View project on GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="media spotify-media">
+          <img
+            src="risk-management-dashboard.png"
+            alt="Tail Lab financial risk management and VaR dashboard"
+          />
+        </div>
+      </article>
+
+      <table id="work-list" aria-label="All projects" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Preview</th>
+            <th scope="col">Project</th>
+            <th scope="col">Built with</th>
+            <th scope="col">Link</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="shelflifepic.png"
+                alt="ShelfLife"
+              />
+            </td>
+
+            <th scope="row">ShelfLife</th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">React Native</span>
+                <span class="tag">Firebase</span>
+                <span class="tag">OpenAI API</span>
+                <span class="tag">AI Integration</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://shelflifeweb.com"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  Visit ShelfLife ↗
+                </a>
+
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/ShelfLife"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View GitHub ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="learnladinopic.png"
+                alt="Learn Ladino"
+              />
+            </td>
+
+            <th scope="row">Learn Ladino</th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">iOS</span>
+                <span class="tag">Language Learning</span>
+                <span class="tag">Cultural Preservation</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://apps.apple.com/us/app/learn-ladino/id6805257679"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  App Store listing ↗
+                </a>
+
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/learn-ladino"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View GitHub ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="spotify-heatmap.png"
+                alt="Spotify audio feature correlation heatmap"
+              />
+            </td>
+
+            <th scope="row">
+              Spotify Tracks Exploratory Data Analysis
+            </th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">Matplotlib</span>
+                <span class="tag">Seaborn</span>
+                <span class="tag">Data Visualization</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/spotify-eda"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  View project on GitHub ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="housing-growth.png"
+                alt="Sunny Isles Beach housing market analysis"
+              />
+            </td>
+
+            <th scope="row">
+              Sunny Isles Beach Housing Market Analysis
+            </th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">Matplotlib</span>
+                <span class="tag">Seaborn</span>
+                <span class="tag">Statistical Analysis</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/sunny-isles-housing-analysis"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  View project on GitHub ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="miami-mobility.png"
+                alt="Miami Mobility"
+              />
+            </td>
+
+            <th scope="row">Miami Mobility</th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">XGBoost</span>
+                <span class="tag">Time Series</span>
+                <span class="tag">Geospatial Analysis</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/miami-mobility"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  View project on GitHub ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="order-book.svg"
+                alt="Limit Order Book Simulator"
+              />
+            </td>
+
+            <th scope="row">Limit Order Book Simulator</th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Market Microstructure</span>
+                <span class="tag">Event-Driven Simulation</span>
+                <span class="tag">Statistical Analysis</span>
+                <span class="tag">Data Structures</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/order-book-simulator"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  View project on GitHub ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="cachecraft.png"
+                alt="CacheCraft database monitoring dashboard"
+              />
+            </td>
+
+            <th scope="row">CacheCraft</th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">C++</span>
+                <span class="tag">Python</span>
+                <span class="tag">React</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Multithreading</span>
+                <span class="tag">Data Structures</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/cachecraft"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  View project on GitHub ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="risk-management-dashboard.png"
+                alt="Tail Lab Risk Management Dashboard"
+              />
+            </td>
+
+            <th scope="row">
+              Tail Lab — Risk Management Dashboard
+            </th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Monte Carlo</span>
+                <span class="tag">Quantitative Finance</span>
+                <span class="tag">Backtesting</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/risk-management-dashboard"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  View project on GitHub ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                loading="lazy"
+                src="five-card-research.png"
+                alt="Five-Card Probability Analysis"
+              />
+            </td>
+
+            <th scope="row">
+              Five-Card Probability Analysis
+            </th>
+
+            <td>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">NumPy</span>
+                <span class="tag">SciPy</span>
+                <span class="tag">Monte Carlo</span>
+                <span class="tag">Probability</span>
+                <span class="tag">Statistics</span>
+              </div>
+            </td>
+
+            <td>
+              <div class="links">
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/five-card-research"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  View project on GitHub ↗
+                </a>
+
+                <a
+                  href="https://github.com/AdinCuencaWertheimer/five-card-research/blob/main/The-Missing-Category.pdf"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  Read research paper ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
     <section class="section contact" id="contact">
       <h2>Get in touch.</h2>
-      <p>I’m always happy to connect, trade ideas, or talk about a project. Feel free to reach out.</p>
+
+      <p>
+        I’m always happy to connect, trade ideas, or talk about
+        a project. Feel free to reach out.
+      </p>
+
       <figure class="photo-card photo-inline contact-photo" tabindex="0">
-        <img alt="A blue globe-like sculpture melting against a black background" loading="lazy" src="assets/Global-Meltdown.webp"/>
+        <img
+          alt="A blue globe-like sculpture melting against a black background"
+          loading="lazy"
+          src="assets/Global-Meltdown.webp"
+        />
+
         <figcaption class="photo-overlay">
           <span class="photo-title">Global Meltdown</span>
           <span class="photo-award">Scholastic · Silver Key</span>
         </figcaption>
       </figure>
+
       <div class="contactlinks">
-        <a class="textlink" href="mailto:adincw3@gmail.com">adincw3@gmail.com ↗</a>
-        <a class="textlink" href="https://www.linkedin.com/in/adin-cuenca-wertheimer-889ab03b3" rel="noopener" target="_blank">LinkedIn ↗</a>
-        <a class="textlink" href="https://github.com/AdinCuencaWertheimer" rel="noopener" target="_blank">GitHub ↗</a>
+        <a
+          class="textlink"
+          href="mailto:adincw3@gmail.com"
+        >
+          adincw3@gmail.com ↗
+        </a>
+
+        <a
+          class="textlink"
+          href="https://www.linkedin.com/in/adin-cuenca-wertheimer-889ab03b3"
+          rel="noopener"
+          target="_blank"
+        >
+          LinkedIn ↗
+        </a>
+
+        <a
+          class="textlink"
+          href="https://github.com/AdinCuencaWertheimer"
+          rel="noopener"
+          target="_blank"
+        >
+          GitHub ↗
+        </a>
       </div>
     </section>
   </main>
 
   <footer class="page">
     <span>© 2026 Adin Cuenca-Wertheimer</span>
-    <span class="photo-credit">Photography throughout by me.</span>
-    <span class="built-with">Designed &amp; coded in Visual Studio Code · HTML · CSS · JavaScript</span>
+
+    <span class="photo-credit">
+      Photography throughout by me.
+    </span>
+
+    <span class="built-with">
+      Designed &amp; coded in Visual Studio Code · HTML · CSS · JavaScript
+    </span>
+
     <a href="#top">Back to top ↑</a>
   </footer>
+
+  <script>
+    (() => {
+      const button = document.getElementById("work-toggle");
+      const list = document.getElementById("work-list");
+      const work = document.getElementById("work");
+
+      button.addEventListener("click", () => {
+        const showAll = list.hidden;
+
+        list.hidden = !showAll;
+        work.classList.toggle("show-all", showAll);
+        button.setAttribute("aria-expanded", String(showAll));
+
+        button.textContent = showAll
+          ? "← Featured projects"
+          : "View all projects →";
+      });
+    })();
+  </script>
 
   <script src="script.js" defer></script>
 </body>
